@@ -7,7 +7,7 @@
  '(package-selected-packages
    '(auto-complete csv-mode dap-mode esxml fold-this go-mode highlight
      highlight-indentation indent-bars indent-guide protobuf-mode pytest
-     rainbow-mode react-snippets spell-fu web-beautify zig-mode))
+     rainbow-mode react-snippets ruff-format spell-fu web-beautify zig-mode))
  '(warning-suppress-log-types '((lsp-mode))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -18,8 +18,10 @@
 
 (setenv "LSP_USE_PLISTS" "true")
 
-;; Go lsp
+;; Go bin path
 (add-to-list 'exec-path (expand-file-name "~/go/bin"))
+;; Node packages path
+(add-to-list 'exec-path (expand-file-name "~/.local/share/pnpm/bin"))
 
 ;;(require 'dape)
 ;;(add-to-list 'dape-configs
@@ -67,6 +69,8 @@
 ; CPP setup
 (add-hook 'c-mode-hook 'lsp)
 (add-hook 'c++-mode-hook 'lsp)
+(after! lsp-clangd
+  (setq lsp-clients-clangd-executable "/usr/bin/clangd"))
 
 (after! company
   (setq company-frontends '(company-pseudo-tooltip-frontend)
@@ -83,7 +87,22 @@
   :config
   (dap-auto-configure-mode)
   (require 'dap-python)
+  (require 'dap-dlv-go)
+  (dap-register-debug-provider
+   "gdb-dap"
+   (lambda (conf)
+     (unless (plist-get conf :program)
+       (setq conf (plist-put conf :program (read-file-name "Program: "))))
+     (plist-put conf :dap-server-path '("gdb" "-i" "dap"))))
+  (dap-register-debug-template
+   "GDB DAP Run"
+   (list :type "gdb-dap" :request "launch" :name "GDB DAP Run"))
   (setq dap-python-debugger 'debugpy))
+
+
+(after! dap-ui
+  (setq dap-ui-locals-expand-depth nil
+        dap-ui-expressions-expand-depth 3))
 
 ;(use-package company-quickhelp
 ;  :ensure t
