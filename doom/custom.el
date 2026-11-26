@@ -6,8 +6,9 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(auto-complete csv-mode dap-mode esxml fold-this go-mode highlight
-     highlight-indentation indent-bars indent-guide protobuf-mode pytest
-     rainbow-mode react-snippets ruff-format spell-fu web-beautify zig-mode))
+     highlight-indentation indent-bars indent-guide protobuf-mode py-isort
+     pytest rainbow-mode react-snippets ruff-format spell-fu web-beautify
+     zig-mode))
  '(warning-suppress-log-types '((lsp-mode))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
